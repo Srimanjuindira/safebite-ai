@@ -1,0 +1,133 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  profile   Profile?
+  scans     FoodScan[]
+  family    FamilyMember[]
+  notifications Notification[]
+  reviews   CommunityReview[]
+}
+
+model Profile {
+  id                 String   @id @default(uuid())
+  userId             String   @unique
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  age                Int      @default(30)
+  gender             String   @default("other")
+  weight             Float    @default(70.0) // in kg
+  height             Float    @default(170.0) // in cm
+  fitnessGoal        String   @default("clean_eating")
+  diabetes           Boolean  @default(false)
+  hypertension       Boolean  @default(false)
+  allergies          String[] @default([]) // e.g. ["Peanuts", "Gluten"]
+  dietaryPreferences String[] @default([]) // e.g. ["Vegan", "Vegetarian"]
+  language           String   @default("en") // "en" | "hi" | "ta"
+  updatedAt          DateTime @updatedAt
+}
+
+model FamilyMember {
+  id                 String   @id @default(uuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name               String
+  relation           String   // "partner" | "child" | "parent" | "other"
+  allergies          String[] @default([])
+  dietaryPreferences String[] @default([])
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model FoodScan {
+  id                 String   @id @default(uuid())
+  userId             String?
+  user               User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  productName        String
+  brand              String?
+  barcode            String?
+  scanDate           DateTime @default(now())
+  image              String?  @db.Text // Base64 or cloud storage URL
+  safetyScore        Int      @default(100)
+  nutritionScore     Int      @default(100)
+  compatibilityScore Int      @default(100)
+  allergensDetected  String[] @default([])
+  dietaryBadges      String[] @default([])
+  
+  // Nutrients embedded or stored inline
+  calories           Float    @default(0)
+  protein            Float    @default(0)
+  carbs              Float    @default(0)
+  fat                Float    @default(0)
+  sugar              Float    @default(0)
+  sodium             Float    @default(0)
+  fiber              Float?   @default(0)
+
+  // JSON ingredients array and list fields
+  ingredients        Json     // Stores name, category, description, additive flags
+  risksExplained     String[] @default([])
+  warnings           String[] @default([])
+  
+  sustainabilityScore Int     @default(50)
+  carbonFootprint    String   @default("0.5kg CO2e")
+  
+  // Alternatives stored as JSON array
+  alternatives       Json
+
+  // FSSAI Compliance
+  fssaiCompliant     Boolean  @default(true)
+  fssaiLicenseFound  Boolean  @default(false)
+  fssaiDetails       String?  @db.Text
+
+  createdAt          DateTime @default(now())
+
+  @@index([userId])
+  @@index([barcode])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  message   String
+  type      String   // "recall" | "warning" | "alert" | "info"
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model RecallAlert {
+  id          String   @id @default(uuid())
+  productName String
+  brand       String
+  reason      String   @db.Text
+  date        DateTime @default(now())
+  severity    String   // "high" | "medium" | "low"
+  createdAt   DateTime @default(now())
+}
+
+model CommunityReview {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productName String
+  rating      Int      @default(5)
+  comment     String   @db.Text
+  date        DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([userId])
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SafeBite AI",
+  "description": "AI-powered food safety, nutrition intelligence, and allergen detection platform with OCR label scanning.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
