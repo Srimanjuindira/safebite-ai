@@ -318,8 +318,8 @@ export function SettingsView({ userEmail }: { userEmail: string | null }) {
             <div className="space-y-3 pt-2">
               {[
                 { id: 'free', title: 'Basic Food Scanner', detail: '5 Daily Captures, Simple Additives OCR', price: '$0 / Month' },
-                { id: 'pro', title: 'Family Health Twin (Active)', detail: 'Unlimited Scanner, Child Profiles, Multi-Family Auditing', price: '$9 / Month' },
-                { id: 'enterprise', title: 'Relational Health Auditor', detail: 'Bulk Ingest, Export PDF summaries for Clinics', price: '$29 / Month' }
+                { id: 'pro', title: 'Family Health Twin (Active)', detail: 'Unlimited Scanner, Child Profiles, SafeBite AI Analysis', price: '$9 / Month' },
+                { id: 'enterprise', title: 'Relational Health Auditor', detail: 'Bulk Ingest, Export PDF summaries for Healthcare Providers', price: '$29 / Month' }
               ].map((tier) => {
                 const checked = selectedPlan === tier.id;
                 return (
@@ -349,12 +349,12 @@ export function SettingsView({ userEmail }: { userEmail: string | null }) {
             </h3>
             
             <p className="text-xs text-zinc-400 leading-relaxed font-normal">
-              SafeBite AI utilizes a secure server-side proxy mechanism to isolate the Gemini API client. In compliance with credentials, API secrets are secured in our server dashboard.
+              SafeBite AI uses a secure server-side proxy to keep the AI key private on the backend. Your API secrets remain protected on the server.
             </p>
 
             <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-4 space-y-3 text-xs leading-normal font-mono text-left font-normal select-text">
               <div className="flex items-center justify-between flex-wrap gap-2">
-                <span className="text-zinc-500 font-bold">GEMINI_API_KEY:</span>
+                <span className="text-zinc-500 font-bold">AI_BACKEND_KEY:</span>
                 <span className="text-emerald-400 font-bold">✓ Isolated (Server-Only Secret)</span>
               </div>
               <div className="flex items-center justify-between flex-wrap gap-2 pt-2 border-t border-zinc-900">

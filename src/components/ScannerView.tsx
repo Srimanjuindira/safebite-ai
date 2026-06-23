@@ -210,7 +210,7 @@ export function ScannerView({ onScanCompleted, profile }: ScannerViewProps) {
           </div>
           <div className="space-y-1.5">
             <h3 className="text-sm font-extrabold text-white">Extracting Ingredient Details via OCR...</h3>
-            <p className="text-xs text-zinc-500 max-w-sm mx-auto">Gemini is analyzing chemicals, INS preservation symbols, and sodium limits customized to your Health Twin.</p>
+            <p className="text-xs text-zinc-500 max-w-sm mx-auto">SafeBite is analyzing chemicals, INS preservation symbols, and sodium limits customized to your Health Twin.</p>
           </div>
         </div>
       )}

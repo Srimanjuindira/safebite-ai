@@ -328,7 +328,7 @@ export function LoginPage({
             onClick={() => onNavigate(isRegister ? 'login' : 'register')} 
             className="font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-4 transition-all cursor-pointer"
           >
-            {isRegister ? 'sign in to your existing portal' : 'register for a free premium account'}
+            {isRegister ? 'sign in to your existing portal' : 'register for a free SafeBite account'}
           </button>
         </p>
       </div>
@@ -467,7 +467,7 @@ export function PricingPage({ onNavigate }: { onNavigate: (view: string) => void
           </div>
           <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">Flexible Plans For Every Healthy Family</h1>
           <p className="text-zinc-400 text-sm mt-4">
-            Free forever tier for quick label scanning. Upgrade to Pro for complete Health Twin modeling, custom child profiles, and PDF allergen summaries.
+            Free forever tier for quick label scanning. Upgrade for complete Health Twin modeling, advanced family profiles, and detailed allergen reports.
           </p>
         </div>
 
@@ -509,7 +509,7 @@ export function PricingPage({ onNavigate }: { onNavigate: (view: string) => void
             </div>
             <div>
               <h3 className="text-lg font-bold text-white mb-2">Family Health Twin</h3>
-              <p className="text-xs text-zinc-400 leading-relaxed min-h-[40px]">Granular personalized profiles, multi-family accounts, and advanced Gemini insights.</p>
+              <p className="text-xs text-zinc-400 leading-relaxed min-h-[40px]">Granular personalized profiles, multi-family accounts, and advanced SafeBite food intelligence.</p>
               <div className="my-6">
                 <span className="text-4xl font-black text-white">$9</span>
                 <span className="text-xs text-zinc-400 ml-1">/ Month</span>
@@ -592,7 +592,7 @@ export function FAQPage() {
   const faqs = [
     {
       q: "How does the AI identify food dangers and chemicals?",
-      a: "When you scan an ingredient label, our system performs high-precision optical character recognition (OCR) via Google Gemini. The found ingredients, E-numbers (like E211 or INS chemicals), and thickeners are matched against international safety databases. We highlight harmful coloring agents, sodium excess, refined glucose levels, and synthetic compounds in plain English, Tamil, or Hindi."
+      a: "When you scan an ingredient label, our system performs high-precision optical character recognition (OCR) and food safety analysis. The found ingredients, E-numbers (like E211 or INS chemicals), and thickeners are matched against international safety databases. We highlight harmful coloring agents, sodium excess, refined glucose levels, and synthetic compounds in plain English, Tamil, or Hindi."
     },
     {
       q: "Can I manage multiple family allergens?",
@@ -604,7 +604,7 @@ export function FAQPage() {
     },
     {
       q: "How accurate is the ingredient identification?",
-      a: "Integrating Gemini ensures highly context-aware text parsing. It successfully recognizes scientific names (e.g. 'arachis hypogaea' as peanut), brand synonyms, and INS preservatives. However, for severe medical dietary requirements, users must check for trace cross-contamination declarations."
+      a: "SafeBite intelligence ensures highly context-aware text parsing. It successfully recognizes scientific names (e.g. 'arachis hypogaea' as peanut), brand synonyms, and INS preservatives. However, for severe medical dietary requirements, users should still verify trace cross-contamination declarations."
     }
   ];
 

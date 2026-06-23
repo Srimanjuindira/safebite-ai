@@ -7,7 +7,10 @@ import {
   Settings as SettingsIcon,
   ChevronRight,
   Sparkles,
-  Bot
+  Bot,
+  Moon,
+  Sun,
+  RefreshCcw
 } from 'lucide-react';
 import { 
   LandingPage, 
@@ -99,6 +102,14 @@ export default function App() {
   });
 
   const [navigationCollapsed, setNavigationCollapsed] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    return (localStorage.getItem('safebite_theme') === 'light') ? 'light' : 'dark';
+  });
+  const [aiHealth, setAiHealth] = useState({
+    status: 'unknown',
+    aiEngineActive: false,
+    geminiConfigured: false,
+  });
 
   // Health twin profile defaults
   const [profile, setProfile] = useState<UserProfile>(() => {
@@ -216,6 +227,36 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('safebite_chat', JSON.stringify(chatMessages));
   }, [chatMessages]);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('safebite_theme', theme);
+  }, [theme]);
+
+  useEffect(() => {
+    let active = true;
+    async function refreshHealth() {
+      try {
+        const res = await fetch('/api/health');
+        const data = await res.json();
+        if (!active) return;
+        setAiHealth({
+          status: data.status || 'ok',
+          aiEngineActive: !!data.aiEngineActive,
+          geminiConfigured: !!data.geminiConfigured,
+        });
+      } catch (err) {
+        if (!active) return;
+        setAiHealth({ status: 'offline', aiEngineActive: false, geminiConfigured: false });
+      }
+    }
+    refreshHealth();
+    const interval = window.setInterval(refreshHealth, 10000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, []);
 
   const handleLogin = (email: string) => {
     setUserEmail(email);
@@ -370,7 +411,7 @@ export default function App() {
   const isStaticView = ['landing', 'login', 'register', 'pricing', 'faq', 'contact'].includes(currentView);
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col justify-between select-none relative font-sans overflow-x-hidden">
+    <div className={`min-h-screen flex flex-col justify-between select-none relative font-sans overflow-x-hidden ${theme === 'dark' ? 'bg-zinc-950 text-zinc-100' : 'bg-slate-100 text-slate-900'}`}>
       
       {/* Decorative background grid mesh lines */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#18181b_1px,transparent_1px),linear-gradient(to_bottom,#18181b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none" />
@@ -424,20 +465,41 @@ export default function App() {
             
             {/* Top Minimal Toolbar */}
             <header className="h-18 px-6 lg:px-8 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/20 backdrop-blur-xl">
-              <div className="flex items-center space-x-3 text-xs text-zinc-400 font-mono">
-                <span className="font-extrabold text-emerald-400">STATUS: AUDIT ENGINE ACTIVE</span>
-                <span className="hidden sm:inline text-zinc-700">•</span>
-                <span className="hidden sm:inline">UTC TIME: 2026-06-10 08:42:06</span>
+              <div className="flex items-center flex-wrap gap-3 text-xs font-mono">
+                <span className={`font-extrabold ${aiHealth.aiEngineActive ? 'text-emerald-400' : 'text-amber-400'}`}>
+                  {aiHealth.aiEngineActive ? 'Gemini AI Online' : 'Fallback Mode Active'}
+                </span>
+                <span className="hidden sm:inline text-zinc-500">•</span>
+                <span className="hidden sm:inline text-zinc-400">
+                  {aiHealth.geminiConfigured ? 'Gemini key configured' : 'Gemini key missing'}
+                </span>
+                <span className="hidden sm:inline text-zinc-500">•</span>
+                <span className="text-zinc-500">{aiHealth.status === 'offline' ? 'API offline' : 'Health OK'}</span>
               </div>
               
-              {/* Quick Assistant mini toggle shortcut button */}
-              <button 
-                onClick={() => setCurrentView('chat')}
-                className="py-1.5 px-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/15 text-xs font-extrabold flex items-center space-x-2 transition-all cursor-pointer"
-              >
-                <Bot className="w-3.5 h-3.5" />
-                <span className="hidden sm:inline">Dietitian Chat</span>
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="py-1.5 px-3 rounded-lg bg-zinc-900/80 border border-zinc-800 text-zinc-100 hover:bg-zinc-800 transition-all text-xs font-semibold flex items-center gap-2"
+                >
+                  {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+                  <span>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</span>
+                </button>
+                <button
+                  onClick={() => window.location.reload()}
+                  className="py-1.5 px-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/15 text-xs font-semibold flex items-center gap-2 transition-all"
+                >
+                  <RefreshCcw className="w-3.5 h-3.5" />
+                  <span>Refresh</span>
+                </button>
+                <button 
+                  onClick={() => setCurrentView('chat')}
+                  className="py-1.5 px-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 hover:bg-emerald-500/15 text-xs font-extrabold flex items-center space-x-2 transition-all cursor-pointer"
+                >
+                  <Bot className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Dietitian Chat</span>
+                </button>
+              </div>
             </header>
 
             {/* Injected Active Router view with animated entries */}

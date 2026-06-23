@@ -14,7 +14,7 @@ const PORT = 3000;
 app.use(express.json({ limit: '15mb' }));
 app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 
-// Initialize Gemini SDK with telemetry headers
+// Initialize SafeBite AI backend engine with telemetry headers
 const apiKey = process.env.GEMINI_API_KEY;
 let ai: GoogleGenAI | null = null;
 
@@ -24,16 +24,16 @@ if (apiKey && apiKey !== 'MY_GEMINI_API_KEY') {
       apiKey: apiKey,
       httpOptions: {
         headers: {
-          'User-Agent': 'aistudio-build',
+          'User-Agent': 'safebite-ai',
         },
       },
     });
-    console.log('Gemini AI system successfully initialized on server.');
+    console.log('SafeBite AI backend system successfully initialized on server.');
   } catch (err) {
     console.error('Error initializing Gemini SDK:', err);
   }
 } else {
-  console.log('Gemini API Key missing or default. Active fallbacks enabled.');
+  console.log('Gemini API key missing or default. Safe fallback mode enabled.');
 }
 
 // Helper to perform resilient Gemini generation with model fallback cascaded
@@ -68,6 +68,8 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     timestamp: new Date().toISOString(),
     aiEngineActive: !!ai,
+    geminiConfigured: !!apiKey && apiKey !== 'MY_GEMINI_API_KEY',
+    fallbackMode: !ai,
   });
 });
 
@@ -674,7 +676,9 @@ app.post('/api/chat', async (req, res) => {
 // ----------------------------------------------------
 
 async function setupServer() {
-  if (process.env.NODE_ENV !== 'production') {
+  const isProduction = process.env.NODE_ENV === 'production' || process.env.npm_lifecycle_event === 'start';
+
+  if (!isProduction) {
     // Development server with Vite middleware
     const vite = await createViteServer({
       server: { middlewareMode: true },
