@@ -1,91 +1,68 @@
 ﻿# SafeBite AI
+SafeBite AI — Food Safety & Nutrition assistant
 
-SafeBite AI helps families and individuals understand food labels, detect allergens, and get personalized nutrition and safety advice.
+SafeBite AI helps users scan food labels, detect allergens, and receive personalized nutrition and safety guidance. It ships as a full-stack React + Express app with optional Supabase persistence and Google Gemini (Vertex AI) integration for advanced analysis.
 
-Key features
-- Food label OCR & ingredient parsing
+Key Features
+- Food label OCR and ingredient parsing
 - Personalized "Health Twin" profiles (allergies, diabetes, hypertension)
-- AI-powered analysis using Google Gemini (Vertex AI) with resilient local fallback
-- Scan history, community reviews, recall alerts
+- Fallback local analyzer for offline/dev use
+- Chat assistant for ingredient explanations and diet advice
 
-Live demo (local): http://localhost:3000
+Quick Links
+- Docs: [Project Docs](./docs)
+- CI: `.github/workflows/ci-build.yml`
+- CI -> Pages deploy: `.github/workflows/deploy-docs.yml`
 
-Technologies
-- Frontend: React + Vite + TypeScript + Tailwind
-- Backend: Node.js + Express, bundled with esbuild
-- AI: Google Gemini via `@google/genai` (optional) with a safe local fallback implementation
-- Persistence: Supabase/Postgres compatible (optional)
+Tech summary
+- Frontend: React + Vite + Tailwind CSS
+- Backend: Node.js + Express
+- AI: Google Gemini via `@google/genai` (optional)
+- Persistence: Supabase/Postgres (optional)
 
-Quickstart (local)
-
-1. Install dependencies
+Run locally (dev)
+1. Install dependencies:
 
 ```bash
-npm ci
+npm install
 ```
 
-2. Copy example env and edit
+2. Copy environment example and edit secrets:
 
-Windows:
-```powershell
+```bash
 copy .env.example .env
-notepad .env
-```
-Unix/macOS:
-```bash
-cp .env.example .env
-nano .env
+# Edit .env and set GEMINI_API_KEY, SUPABASE_* values as needed
 ```
 
-Required values (or leave Gemini as default to use fallback):
-- `GEMINI_API_KEY` — set to your Vertex AI / Gemini API key to enable real AI
-- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — optional for persistence
-
-3. Run in development
+3. Start dev server (with HMR):
 
 ```bash
 npm run dev
 ```
 
-4. Production build
+Run production build
 
 ```bash
 npm run build
 npm start
 ```
 
-Verify backend health
+Environment variables
+- `GEMINI_API_KEY` — set to your Vertex AI / Gemini API key to enable real AI analysis. Leave default to use the local fallback generator.
+- `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` — optional Supabase configuration for persistence.
+- `PORT` — server port (default 3000).
 
-```bash
-curl http://127.0.0.1:3000/api/health
-# -> {"status":"ok","aiEngineActive":false,"geminiConfigured":false,...}
-```
-
-Enabling Gemini (Vertex AI)
-1. In Google Cloud Console for your project (e.g. `gen-lang-client-0798722320`):
-   - Enable Vertex AI
-   - Go to APIs & Services → Credentials → Create API key
-2. Add the key to `.env` as `GEMINI_API_KEY=YOUR_KEY`
-3. Rebuild and restart the server
-
-Security and CI
-- `.env*` is ignored by `.gitignore`. Do NOT commit your API key.
-- A GitHub Actions workflow (`.github/workflows/ci-build.yml`) is included to build using the `GEMINI_API_KEY` repository secret.
-
-Repository organization and docs
-- `src/` — frontend source
-- `server.ts` — Express server and AI integration
-- `supabase/` — DB schema and migrations
-- `docs/` — project documentation and screenshots (place images in `docs/screenshots`)
+Docs and GitHub Pages
+This repository includes a `docs/` folder and a GitHub Actions workflow that publishes `docs/` to GitHub Pages (see `.github/workflows/deploy-docs.yml`). To view a friendly project site, enable GitHub Pages or wait for the workflow to run after push to `main`.
 
 Contributing
-- See [CONTRIBUTING.md](CONTRIBUTING.md) for contributor guidelines, code style, and how to open issues and PRs.
+- See `CONTRIBUTING.md` for contribution guidelines and issue templates.
 
-Want to help this project get more attention?
-- Add a descriptive repository `topic` list on GitHub (e.g. `food-safety`, `nutrition`, `ai`, `gemini`, `supabase`)
-- Add screenshots to `docs/screenshots` and reference them in this README
-- Add a short demo GIF in the repo root and enable GitHub Pages using `docs/` (workflow included)
+Support and Security
+- Do NOT commit `.env` or secret keys. Use repository secrets for CI (`GEMINI_API_KEY`).
 
-Contact
-- Maintainer: Srimanjuindira (see repo owner profile)
+More docs
+- Overview: `docs/overview.md`
+- Technology details: `docs/tech.md`
+- Getting started: `docs/getting-started.md`
 

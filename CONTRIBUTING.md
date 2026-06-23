@@ -1,23 +1,14 @@
 # Contributing to SafeBite AI
 
-Thanks for your interest in contributing! Whether you want to report a bug, propose a feature, or send a pull request, this guide will help you get started.
+Thanks for your interest in contributing! A few quick guidelines:
 
-Getting started
-1. Fork the repository and clone your fork.
-2. Create a branch for your change: `git checkout -b feat/my-change`.
-3. Install dependencies: `npm ci`.
-4. Run the dev server: `npm run dev`.
+- Fork the repo and open a pull request against `main`.
+- Use feature branches and provide a clear PR description.
+- Keep secrets out of PRs — do not commit `.env` or API keys.
+- Add tests for new functionality where practical.
+
+Reporting issues
+- Use the `Issues` tab and follow the templates when filing a bug or enhancement request.
 
 Code style
-- Use TypeScript types where appropriate.
-- Keep components small and focused.
-- Add tests for backend logic where possible.
-
-Issue and PR process
-- Open issues for bugs or feature requests with clear reproduction steps.
-- For PRs, include a short description and link the related issue.
-
-Security
-- Do not commit `.env` or any credentials. Use GitHub Secrets for CI.
-
-Thank you — your contributions are welcome! ✨
+- Project uses TypeScript and ESLint/tsc checks. Run `npm run lint` before submitting PRs.
