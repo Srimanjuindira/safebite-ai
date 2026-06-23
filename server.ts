@@ -17,6 +17,7 @@ app.use(express.urlencoded({ extended: true, limit: '15mb' }));
 // Initialize SafeBite AI backend engine with telemetry headers
 const apiKey = process.env.GEMINI_API_KEY;
 let ai: GoogleGenAI | null = null;
+let geminiInitError: string | null = null;
 
 if (apiKey && apiKey !== 'MY_GEMINI_API_KEY') {
   try {
@@ -28,9 +29,13 @@ if (apiKey && apiKey !== 'MY_GEMINI_API_KEY') {
         },
       },
     });
-    console.log('SafeBite AI backend system successfully initialized on server.');
-  } catch (err) {
-    console.error('Error initializing Gemini SDK:', err);
+    console.log('SafeBite AI backend system: Gemini SDK initialized.');
+  } catch (err: any) {
+    geminiInitError = err?.message || String(err);
+    console.error('Error initializing Gemini SDK:', geminiInitError);
+  }
+  if (!ai) {
+    console.log('Gemini appears configured but failed to initialize. Falling back to local analyzer.');
   }
 } else {
   console.log('Gemini API key missing or default. Safe fallback mode enabled.');
@@ -69,6 +74,7 @@ app.get('/api/health', (req, res) => {
     timestamp: new Date().toISOString(),
     aiEngineActive: !!ai,
     geminiConfigured: !!apiKey && apiKey !== 'MY_GEMINI_API_KEY',
+    geminiInitError: geminiInitError,
     fallbackMode: !ai,
   });
 });
